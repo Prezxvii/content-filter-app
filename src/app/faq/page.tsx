@@ -3,12 +3,10 @@
 import React from 'react';
 import { Container, Box, Typography, Divider, Button } from '@mui/material';
 import LiveHelpIcon from '@mui/icons-material/LiveHelp';
-// Import the actual, fully-built FAQ component
 import FAQ from '@/components/FAQ'; 
 
 /**
  * Page component for the dedicated "FAQ" route.
- * It uses the fully-built FAQ component, wrapped in a structured page layout.
  */
 export default function FAQPage() {
   return (
@@ -17,8 +15,9 @@ export default function FAQPage() {
       {/* --- Page Header --- */}
       <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center', textAlign: 'center' }}>
         <LiveHelpIcon sx={{ mr: 2, fontSize: 48 }} color="secondary" />
+        {/* FIX 1: ' in We've becomes &apos; */}
         <Typography variant="h3" component="h1" fontWeight={700}>
-          Need Help? We've Got Answers.
+          Need Help? We&apos;ve Got Answers. 
         </Typography>
       </Box>
 
@@ -30,13 +29,13 @@ export default function FAQPage() {
       <Divider sx={{ mb: 6 }} />
 
       {/* --- THE FULL FAQ COMPONENT --- */}
-      {/* The imported FAQ component handles the Accordions and Framer Motion animations */}
       <FAQ />
 
       {/* --- Additional Support Call-to-Action --- */}
       <Box sx={{ maxWidth: 800, mx: 'auto', mt: 10, textAlign: 'center', p: 3, border: '1px solid #ddd', borderRadius: 2 }}>
+        {/* FIX 2: ' in Can't becomes &apos; */}
         <Typography variant="h5" fontWeight={600} gutterBottom>
-          Can't find what you're looking for?
+          Can&apos;t find what you&apos;re looking for?
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
           Our support team is ready to assist you.
@@ -44,7 +43,7 @@ export default function FAQPage() {
         <Button 
           variant="contained" 
           color="secondary" 
-          href="/contact" // Assuming you will build a contact page later
+          href="/contact" 
           sx={{ mt: 1 }}
         >
           Contact Support
