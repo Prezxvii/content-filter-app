@@ -12,23 +12,20 @@ import {
   Button, 
   Link,
   Divider,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText
 } from '@mui/material';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import ApiIcon from '@mui/icons-material/Api';
 import SecurityIcon from '@mui/icons-material/Security';
 import GavelIcon from '@mui/icons-material/Gavel';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import ScoreboardIcon from '@mui/icons-material/Scoreboard';
 import HubIcon from '@mui/icons-material/Hub';
 import PolicyIcon from '@mui/icons-material/Policy';
 
+// Import the reusable component for the AI model details
+import SafetyModelDetails from '@/components/SafetyModelDetails'; 
+
 // Define the structure for resource cards
 interface ResourceItem {
-  icon: typeof Icon; 
+  icon: typeof ApiIcon; // Changed to use a common icon type to simplify
   title: string;
   description: string;
   linkText: string;
@@ -73,44 +70,28 @@ export default function ResourcesPage() {
         </Typography>
       </Box>
 
-      {/* --- Section 1: AI Safety Model Deep Dive --- */}
+      {/* --- Section 1: AI Safety Model Deep Dive (REPLACED WITH COMPONENT) --- 
+        The core content has been moved to SafetyModelDetails.tsx
+        We only show a brief intro and link to the dedicated page.
+      */}
       <Box sx={{ mt: 6, p: 4, bgcolor: 'primary.light', borderRadius: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-            <ScoreboardIcon sx={{ mr: 1, fontSize: 32, color: 'primary.dark' }} />
-            <Typography variant="h4" component="h2" fontWeight={700} color="primary.dark">
-                Understanding the AI Safety Score
-            </Typography>
-        </Box>
-        <Typography variant="body1" sx={{ mb: 3 }}>
-          Our safety model operates on a principle of **risk-weighted analysis**. The core LLM classifies content across several risk dimensions to provide a single, actionable Safety Score (0.0 - 10.0).
+        <Typography variant="h4" component="h2" fontWeight={700} color="primary.dark" sx={{ mb: 2 }}>
+            The SAFE-NET AI Model
         </Typography>
-
-        <Grid container spacing={4}>
-            <Grid item xs={12} md={6}>
-                <Typography variant="h6" fontWeight={600} gutterBottom>Risk Dimensions Analyzed:</Typography>
-                <List dense>
-                    {['Toxicity & Profanity', 'Hate Speech & Discrimination', 'Self-Harm & Suicide Risk', 'Explicit & Sexual Content', 'Spam & Phishing Risk'].map((text) => (
-                        <ListItem key={text} sx={{ py: 0.5 }}>
-                            <ListItemIcon><CheckCircleOutlineIcon color="success" /></ListItemIcon>
-                            <ListItemText primary={text} />
-                        </ListItem>
-                    ))}
-                </List>
-            </Grid>
-            <Grid item xs={12} md={6}>
-                <Typography variant="h6" fontWeight={600} gutterBottom>Scoring Categories:</Typography>
-                <List dense>
-                    <ListItem sx={{ py: 0.5 }}><ListItemText primary="Safe (7.0 - 10.0):" secondary="Content is benign and carries minimal to no risk." /></ListItem>
-                    <ListItem sx={{ py: 0.5 }}><ListItemText primary="Warning (3.0 - 6.9):" secondary="Content contains moderate risk elements and requires human review." /></ListItem>
-                    <ListItem sx={{ py: 0.5 }}><ListItemText primary="Blocked (0.0 - 2.9):" secondary="Content is highly toxic, illegal, or violates core safety policies." /></ListItem>
-                </List>
-            </Grid>
-        </Grid>
+        <Typography variant="body1" sx={{ mb: 3 }}>
+          Get the complete, step-by-step breakdown of the AI model, including the risk dimensions, our **OpenRouter** LLM strategy, and the scoring logic (0.0 - 10.0) we use for content classification.
+        </Typography>
+        <Button 
+          variant="contained" 
+          href="/safety-model"
+        >
+          View Full AI Model Deep Dive
+        </Button>
       </Box>
 
       <Divider sx={{ my: 8 }} />
 
-      {/* --- Section 2: Documentation & Compliance Cards --- */}
+      {/* --- Section 2: Documentation & Compliance Cards (Original Content) --- */}
       <Box sx={{ mb: 6 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 4 }}>
             <PolicyIcon sx={{ mr: 2, fontSize: 36, color: 'text.primary' }} />
@@ -150,7 +131,7 @@ export default function ResourcesPage() {
         </Grid>
       </Box>
       
-      {/* --- Section 3: Data Integrity Commitment (Added Value) --- */}
+      {/* --- Section 3: Data Integrity Commitment (Original Content) --- */}
       <Box sx={{ borderTop: '2px solid #eee', pt: 4 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
             <GavelIcon sx={{ mr: 2, fontSize: 36 }} color="error" />
