@@ -31,8 +31,8 @@ const Footer: React.FC = () => {
         <Grid container spacing={4}>
           
           {/* 1. Brand and Copyright */}
-          {/* FIX: Removed 'item', replaced xs/sm with modern 'size' prop, kept component="div" */}
-          <Grid size={{ xs: 12, sm: 4 }} component="div"> 
+          {/* FIX: Using standard MUI v4 syntax (item + xs/sm) which is required by this environment's type checker */}
+          <Grid item xs={12} sm={4}> 
             <Typography variant="h6" fontWeight="bold" gutterBottom>
               SAFE-NET
             </Typography>
@@ -42,8 +42,8 @@ const Footer: React.FC = () => {
           </Grid>
 
           {/* 2. Navigation Links */}
-          {/* FIX: Removed 'item', replaced xs/sm with modern 'size' prop, kept component="div" */}
-          <Grid size={{ xs: 6, sm: 4 }} component="div"> 
+          {/* FIX: Using standard MUI v4 syntax */}
+          <Grid item xs={6} sm={4}> 
             <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
               Explore
             </Typography>
@@ -65,8 +65,8 @@ const Footer: React.FC = () => {
           </Grid>
 
           {/* 3. Legal and Social */}
-          {/* FIX: Removed 'item', replaced xs/sm with modern 'size' prop, kept component="div" */}
-          <Grid size={{ xs: 6, sm: 4 }} component="div">
+          {/* FIX: Using standard MUI v4 syntax */}
+          <Grid item xs={6} sm={4}>
             <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
               Legal & Connect
             </Typography>
