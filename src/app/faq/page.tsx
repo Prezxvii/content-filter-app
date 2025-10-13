@@ -18,7 +18,7 @@ export default function FAQPage() {
         <Typography variant="h3" component="h1" fontWeight={700}>
           Need Help? We&apos;ve Got Answers.
         </Typography>
-      </Box> 
+      </Box>
 
       {/* --- Subheading/Introduction --- */}
       <Typography variant="h6" color="text.secondary" align="center" sx={{ mb: 6, maxWidth: 800, mx: 'auto' }}>
@@ -48,6 +48,6 @@ export default function FAQPage() {
         </Button>
       </Box>
 
-    </Container> 
+    </Container>
   );
 }
