@@ -1,5 +1,5 @@
 import Hero from '@/components/layout/Hero';
-
+import Footer from '@/components/layout/Footer';
 import HowItWorksSection from '@/components/HowItWorksSection'; 
 import FAQ from '@/components/FAQ'; // <-- Import the new FAQ component
 import React from 'react';
@@ -20,7 +20,8 @@ export default function HomePage() {
       {/* 3. The Frequently Asked Questions (FAQ) section */}
       <FAQ />
 
-      
+      {/* 4. The Footer component */}
+      <Footer />
 
     </React.Fragment>
   );
