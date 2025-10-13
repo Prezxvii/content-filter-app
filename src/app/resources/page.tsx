@@ -20,12 +20,15 @@ import GavelIcon from '@mui/icons-material/Gavel';
 import HubIcon from '@mui/icons-material/Hub';
 import PolicyIcon from '@mui/icons-material/Policy';
 
-// REMOVED: import SafetyModelDetails from '@/components/SafetyModelDetails'; 
-// It is no longer used in this file.
+// Removed: import SafetyModelDetails from '@/components/SafetyModelDetails'; 
 
 // Define the structure for resource cards
 interface ResourceItem {
-// ... (omitted ResourceItem and documentationData, they are unchanged)
+  icon: typeof ApiIcon; 
+  title: string;
+  description: string;
+  linkText: string;
+  url: string;
 }
 
 const documentationData: ResourceItem[] = [
@@ -94,7 +97,8 @@ export default function ResourcesPage() {
         
         <Grid container spacing={4}>
           {documentationData.map((resource, index) => (
-            <Grid item xs={12} sm={6} md={4} key={index}>
+            // FINAL FIX: Using 'size' prop to correctly apply breakpoint sizes in the modern MUI Grid API.
+            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index} component="div"> 
               <Card elevation={4} sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                 <CardContent sx={{ flexGrow: 1 }}>
                   <resource.icon sx={{ fontSize: 40, color: 'primary.main', mb: 1 }} />
