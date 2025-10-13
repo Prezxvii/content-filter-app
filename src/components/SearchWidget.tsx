@@ -26,7 +26,6 @@ interface ClassificationResult {
 
 /**
  * SearchWidget Component.
- * Handles user input, classification request, and result display.
  */
 const SearchWidget: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -46,11 +45,10 @@ const SearchWidget: React.FC = () => {
   };
 
   /**
-   * Handles form submission, replacing the 'any' type in the event 
-   * handler and fixing the 'any' type in the catch block.
+   * Handles form submission.
    */
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); // Prevents page reload on form submit
+    event.preventDefault(); 
     
     if (!query.trim()) {
       setError("Please enter text or a URL to check.");
@@ -90,7 +88,7 @@ const SearchWidget: React.FC = () => {
       setResult(mockResult);
       // --- End Mock Classification Logic ---
 
-    } catch (err) { // FIX: Removed 'err: any' and replaced it with 'err' (unknown type)
+    } catch (err) { // FIX: Removed 'err: any'
       console.error('API call error:', err);
       
       // FIX: Safely check if the error is an Error object to get the message
