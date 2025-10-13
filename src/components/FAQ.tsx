@@ -1,6 +1,7 @@
 import React from 'react';
-import { Box, Container, Typography, Grid, Link as MuiLink } from '@mui/material';
+import { Box, Container, Typography, Link as MuiLink } from '@mui/material';
 import Link from 'next/link';
+// We'll use placeholder icons for now
 import TwitterIcon from '@mui/icons-material/Twitter';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
@@ -14,6 +15,7 @@ const footerLinks = [
 
 /**
  * Footer Component.
+ * Implements a light-themed footer with off-white background and black text.
  */
 const Footer: React.FC = () => {
   return (
@@ -24,26 +26,35 @@ const Footer: React.FC = () => {
         color: 'text.primary', 
         py: 6, 
         mt: 'auto',
-        borderTop: '1px solid #ddd'
+        borderTop: '1px solid #ddd' // Add a subtle border line
       }}
     >
       <Container maxWidth="lg">
-        <Grid container spacing={4}>
+        {/* REPLACED Grid container with a responsive Box/Flex container */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' }, // Stack on mobile, row on tablet/desktop
+            flexWrap: 'wrap',
+            gap: 4, // Replaces Grid spacing
+            justifyContent: 'space-between',
+          }}
+        >
           
           {/* 1. Brand and Copyright */}
-          {/* FIX: Using standard MUI v4 syntax (item + xs/sm) which is required by this environment's type checker */}
-          <Grid item xs={12} sm={4}> 
+          {/* REPLACED Grid item with Box. Uses flexBasis for responsive sizing. */}
+          <Box sx={{ flexBasis: { xs: '100%', sm: '30%' } }}>
             <Typography variant="h6" fontWeight="bold" gutterBottom>
               SAFE-NET
             </Typography>
             <Typography variant="body2" color="text.secondary">
               &copy; {new Date().getFullYear()} Safe-Net AI. All rights reserved.
             </Typography>
-          </Grid>
+          </Box>
 
           {/* 2. Navigation Links */}
-          {/* FIX: Using standard MUI v4 syntax */}
-          <Grid item xs={6} sm={4}> 
+          {/* REPLACED Grid item with Box. Uses flexBasis for responsive sizing. */}
+          <Box sx={{ flexBasis: { xs: '50%', sm: '30%' } }}> 
             <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
               Explore
             </Typography>
@@ -53,7 +64,7 @@ const Footer: React.FC = () => {
                   key={item.name} 
                   component={Link} 
                   href={item.href} 
-                  color="text.secondary" 
+                  color="text.secondary" // Links are subtle gray
                   underline="hover"
                   variant="body2"
                   sx={{ '&:hover': { color: 'primary.main' } }}
@@ -62,11 +73,11 @@ const Footer: React.FC = () => {
                 </MuiLink>
               ))}
             </Box>
-          </Grid>
+          </Box>
 
           {/* 3. Legal and Social */}
-          {/* FIX: Using standard MUI v4 syntax */}
-          <Grid item xs={6} sm={4}>
+          {/* REPLACED Grid item with Box. Uses flexBasis for responsive sizing. */}
+          <Box sx={{ flexBasis: { xs: '40%', sm: '30%' } }}>
             <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
               Legal & Connect
             </Typography>
@@ -88,8 +99,8 @@ const Footer: React.FC = () => {
                 <LinkedInIcon />
               </MuiLink>
             </Box>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       </Container>
     </Box>
   );
