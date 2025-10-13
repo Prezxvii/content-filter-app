@@ -12,7 +12,7 @@ export default function HowItWorksPage() {
   return (
     <Container maxWidth="xl" sx={{ py: 6 }}>
       
-      {/* --- Page Header --- */}
+      {/* --- Page Header (Uses Box and TimelineIcon) --- */}
       <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center', textAlign: 'center' }}>
         <TimelineIcon sx={{ mr: 2, fontSize: 48 }} color="primary" />
         <Typography variant="h3" component="h1" fontWeight={700}>
@@ -25,12 +25,12 @@ export default function HowItWorksPage() {
         SAFE-NET&apos;s process is designed for speed and accuracy. Below is a detailed look at the three phases our AI model uses to classify content in milliseconds.
       </Typography>
 
-      <Divider sx={{ mb: 6 }} />
+      <Divider sx={{ mb: 6 }} /> {/* Uses Divider */}
 
       {/* --- CORE STEP-BY-STEP VISUALIZATION (Uses HowItWorksSection) --- */}
       <HowItWorksSection /> 
 
-      <Divider sx={{ my: 8 }} />
+      <Divider sx={{ my: 8 }} /> {/* Uses Divider */}
 
       {/* --- Advanced Detail Section (Uses Box/Typography/Divider) --- */}
       <Box sx={{ maxWidth: 800, mx: 'auto', textAlign: 'center' }}>
@@ -41,7 +41,6 @@ export default function HowItWorksPage() {
           Unlike simple keyword-based blockers, SAFE-NET utilizes a fine-tuned, multi-faceted Large Language Model (LLM) for semantic analysis. This allows us to understand **context, intent, and nuance**, drastically reducing false positives and improving protection against novel threats.
         </Typography>
         
-        {/* FIX: component="div" applied earlier for hydration */}
         <Typography 
           variant="body1" 
           color="text.secondary"
