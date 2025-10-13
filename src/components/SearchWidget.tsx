@@ -26,7 +26,7 @@ interface ClassificationResult {
 
 /**
  * SearchWidget Component.
- * Now handles form submission and displays the AI classification result.
+ * Handles user input, classification request, and result display.
  */
 const SearchWidget: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -46,11 +46,11 @@ const SearchWidget: React.FC = () => {
   };
 
   /**
-   * FIX APPLIED HERE: The `any` type on the event object is replaced
-   * with the correct React type for a form submission.
+   * Handles form submission, replacing the 'any' type in the event 
+   * handler and fixing the 'any' type in the catch block.
    */
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); // This is the crucial line for preventing page reload
+    event.preventDefault(); // Prevents page reload on form submit
     
     if (!query.trim()) {
       setError("Please enter text or a URL to check.");
@@ -63,11 +63,7 @@ const SearchWidget: React.FC = () => {
     setError(null);
 
     try {
-      // NOTE: Since you don't have a real API endpoint running on /api/classify yet,
-      // I will replace your fetch call with the original mock logic for now, 
-      // ensuring the component is fully functional for the UI build.
-      
-      // --- Mock Classification Logic ---
+      // --- Mock Classification Logic (Replace with real API fetch later) ---
       await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API latency
 
       // Mock scoring logic
@@ -93,28 +89,14 @@ const SearchWidget: React.FC = () => {
       };
       setResult(mockResult);
       // --- End Mock Classification Logic ---
-      
-      /* // Original API Fetch Block (uncomment and remove mock logic when /api/classify is live)
-      const response = await fetch('/api/classify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: query }),
-      });
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Classification failed due to a server error.');
-      }
-
-      const data: ClassificationResult = await response.json();
-      setResult(data);
-      */
-
-    } catch (err: any) {
+    } catch (err) { // FIX: Removed 'err: any' and replaced it with 'err' (unknown type)
       console.error('API call error:', err);
-      // Removed the 'any' from catch block and simplified error handling 
-      // as the type is implicitly 'unknown' in modern TypeScript.
-      setError((err as Error).message || 'An unexpected error occurred.'); 
+      
+      // FIX: Safely check if the error is an Error object to get the message
+      const errorMessage = (err instanceof Error) ? err.message : 'An unexpected error occurred.';
+
+      setError(errorMessage);
       setSnackbarOpen(true);
     } finally {
       setLoading(false);
@@ -130,12 +112,10 @@ const SearchWidget: React.FC = () => {
   const formatSafetyScore = (score: number | string) => {
     const safeScore = parseFloat(score.toString());
     
-    // Check if the parsed value is a valid number
     if (isNaN(safeScore)) {
       return 'N/A';
     }
     
-    // Apply the formatting method, which is now guaranteed to exist
     return safeScore.toFixed(1);
   };
 
