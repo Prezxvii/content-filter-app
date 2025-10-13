@@ -2,13 +2,12 @@
 
 import React from 'react';
 import { Container, Typography, Box, Divider } from '@mui/material';
+// Assuming '@/components/HowItWorksSection' is the correct path
 import HowItWorksSection from '@/components/HowItWorksSection'; 
 import TimelineIcon from '@mui/icons-material/Timeline';
 
 /**
  * Page component for the dedicated "How It Works" route.
- * It uses the shared HowItWorksSection component for the core three steps,
- * and adds additional detail for a richer page experience.
  */
 export default function HowItWorksPage() {
   return (
@@ -24,7 +23,7 @@ export default function HowItWorksPage() {
 
       {/* --- Introduction/Detailed Context --- */}
       <Typography variant="h6" color="text.secondary" align="center" sx={{ mb: 6, maxWidth: 800, mx: 'auto' }}>
-        SAFE-NET's process is designed for speed and accuracy. Below is a detailed look at the three phases our AI model uses to classify content in milliseconds.
+        SAFE-NET&apos;s process is designed for speed and accuracy. Below is a detailed look at the three phases our AI model uses to classify content in milliseconds.
       </Typography>
 
       <Divider sx={{ mb: 6 }} />
@@ -43,7 +42,7 @@ export default function HowItWorksPage() {
           Unlike simple keyword-based blockers, SAFE-NET utilizes a fine-tuned, multi-faceted Large Language Model (LLM) for semantic analysis. This allows us to understand **context, intent, and nuance**, drastically reducing false positives and improving protection against novel threats.
         </Typography>
         
-        {/* FIX APPLIED HERE: component="div" prevents the <ul> from being inside a <p> */}
+        {/* FIX: component="div" is essential to avoid the <ul> inside <p> hydration error */}
         <Typography 
           variant="body1" 
           color="text.secondary"
