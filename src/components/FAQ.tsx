@@ -1,137 +1,98 @@
-'use client';
+import React from 'react';
+import { Box, Container, Typography, Grid, Link as MuiLink } from '@mui/material';
+import Link from 'next/link';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
-import * as React from 'react';
-import { 
-  Accordion, 
-  AccordionSummary, 
-  AccordionDetails, 
-  Typography, 
-  Box,
-  useTheme // Import useTheme for color
-} from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { motion, AnimatePresence } from 'framer-motion'; // <-- Import Framer Motion
-
-// --- 1. Define the FAQ Data Structure ---
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
-
-const faqData: FaqItem[] = [
-  {
-    id: 'faq-1',
-    question: 'What is the Content Blocker App?',
-    answer: 'It is an AI-powered tool designed to classify text, keywords, and URLs for safety. It provides a safety score (out of 10) and a category (Safe, Warning, or Blocked) based on the content analysis.',
-  },
-  {
-    id: 'faq-2',
-    question: 'How is the Safety Score calculated?',
-    answer: 'The safety score is calculated by a large language model (LLM) that assesses various risk factors, including toxicity, profanity, hate speech, and self-harm. A score of 10.0 is completely safe, while a score near 0.0 indicates highly unsafe content.',
-  },
-  {
-    id: 'faq-3',
-    question: 'What is the difference between Warning and Blocked?',
-    answer: 'A "Warning" classification means the content contains moderate risks (e.g., mild profanity or questionable context) and may need review. "Blocked" means the content contains high-risk, explicit, or highly toxic material and should be filtered or restricted.',
-  },
-  {
-    id: 'faq-4',
-    question: 'Is my data stored when I use the search?',
-    answer: 'We do not permanently store the content you submit for classification. The content is sent to the LLM for analysis and is then discarded immediately after the result is returned.',
-  },
-  {
-    id: 'faq-5',
-    question: 'How can I report an inaccurate classification?',
-    answer: 'If you believe a classification is inaccurate, please contact our support team with the exact text/URL submitted and the classification result. Our model is constantly being reviewed and improved.',
-  },
+// Reusing the Navbar links for easy access in the footer
+const footerLinks = [
+  { name: 'How It Works', href: '/how-it-works' },
+  { name: 'Safety Model', href: '/safety-model' },
+  { name: 'FAQ', href: '/faq' },
+  { name: 'Resources', href: '/resources' },
 ];
 
-// --- 2. Framer Motion Variants for Animation ---
-const contentVariants = {
-  open: { opacity: 1, height: "auto", transition: { duration: 0.3, ease: "easeOut" } },
-  collapsed: { opacity: 0, height: 0, transition: { duration: 0.3, ease: "easeIn" } }
-};
-
-// We create a MotionAccordion component to pass motion props easily
-const MotionAccordion = motion(Accordion);
-
-
 /**
- * FAQ Component using MUI Accordion for dropdown functionality with Framer Motion.
+ * Footer Component.
  */
-const FAQ: React.FC = () => {
-  const [expanded, setExpanded] = React.useState<string | false>(false);
-  const theme = useTheme();
-
-  // Handler for opening/closing the accordions
-  const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-    setExpanded(isExpanded ? panel : false);
-  };
-
+const Footer: React.FC = () => {
   return (
-    <Box sx={{ maxWidth: 800, mx: 'auto', mt: 5, p: 2 }}>
-      <Typography variant="h5" component="h2" sx={{ mb: 3, fontWeight: 700, textAlign: 'center' }}>
-        Frequently Asked Questions
-      </Typography>
-      
-      {faqData.map((item, index) => (
-        // Use MotionAccordion for a subtle initial fade-in/spring animation
-        <MotionAccordion 
-          key={item.id} 
-          expanded={expanded === item.id} 
-          onChange={handleChange(item.id)}
-          // Framer Motion properties for initial load
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: index * 0.1 }}
+    <Box
+      component="footer"
+      sx={{ 
+        bgcolor: 'background.paper', 
+        color: 'text.primary', 
+        py: 6, 
+        mt: 'auto',
+        borderTop: '1px solid #ddd'
+      }}
+    >
+      <Container maxWidth="lg">
+        <Grid container spacing={4}>
           
-          sx={{
-            mt: 1,
-            boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
-            border: expanded === item.id ? `1px solid ${theme.palette.primary.main}` : '1px solid #eee',
-            '&:before': { 
-              display: 'none',
-            },
-          }}
-        >
-          {/* Accordion Summary (The clickable question bar) */}
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon color="primary" />}
-            aria-controls={`${item.id}-content`}
-            id={`${item.id}-header`}
-            sx={{
-              backgroundColor: expanded === item.id ? theme.palette.primary.light : theme.palette.background.paper,
-            }}
-          >
-            <Typography variant="subtitle1" fontWeight={expanded === item.id ? 700 : 500}>
-              {item.question}
+          {/* 1. Brand and Copyright */}
+          {/* FIX: Removed 'item', replaced xs/sm with modern 'size' prop, kept component="div" */}
+          <Grid size={{ xs: 12, sm: 4 }} component="div"> 
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              SAFE-NET
             </Typography>
-          </AccordionSummary>
-          
-          {/* Accordion Details (The hidden answer) */}
-          {/* We wrap AccordionDetails content with Framer Motion for height/opacity transition */}
-          <AnimatePresence initial={false}>
-            {expanded === item.id && (
-              <motion.div
-                key="content"
-                initial="collapsed"
-                animate="open"
-                exit="collapsed"
-                variants={contentVariants}
-              >
-                <AccordionDetails>
-                  <Typography color="text.secondary">
-                    {item.answer}
-                  </Typography>
-                </AccordionDetails>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </MotionAccordion>
-      ))}
+            <Typography variant="body2" color="text.secondary">
+              &copy; {new Date().getFullYear()} Safe-Net AI. All rights reserved.
+            </Typography>
+          </Grid>
+
+          {/* 2. Navigation Links */}
+          {/* FIX: Removed 'item', replaced xs/sm with modern 'size' prop, kept component="div" */}
+          <Grid size={{ xs: 6, sm: 4 }} component="div"> 
+            <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+              Explore
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+              {footerLinks.map((item) => (
+                <MuiLink 
+                  key={item.name} 
+                  component={Link} 
+                  href={item.href} 
+                  color="text.secondary" 
+                  underline="hover"
+                  variant="body2"
+                  sx={{ '&:hover': { color: 'primary.main' } }}
+                >
+                  {item.name}
+                </MuiLink>
+              ))}
+            </Box>
+          </Grid>
+
+          {/* 3. Legal and Social */}
+          {/* FIX: Removed 'item', replaced xs/sm with modern 'size' prop, kept component="div" */}
+          <Grid size={{ xs: 6, sm: 4 }} component="div">
+            <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+              Legal & Connect
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+              <MuiLink component={Link} href="/privacy" color="text.secondary" underline="hover" variant="body2" sx={{ '&:hover': { color: 'primary.main' } }}>
+                Privacy Policy
+              </MuiLink>
+              <MuiLink component={Link} href="/terms" color="text.secondary" underline="hover" variant="body2" sx={{ '&:hover': { color: 'primary.main' } }}>
+                Terms of Service
+              </MuiLink>
+            </Box>
+            
+            {/* Social Icons */}
+            <Box sx={{ mt: 2, display: 'flex', gap: 2 }}>
+              <MuiLink href="#" color="text.primary" sx={{ '&:hover': { color: 'primary.main' } }}>
+                <TwitterIcon />
+              </MuiLink>
+              <MuiLink href="#" color="text.primary" sx={{ '&:hover': { color: 'primary.main' } }}>
+                <LinkedInIcon />
+              </MuiLink>
+            </Box>
+          </Grid>
+        </Grid>
+      </Container>
     </Box>
   );
 };
 
-export default FAQ;
+export default Footer;
