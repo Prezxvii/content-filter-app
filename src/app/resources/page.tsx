@@ -20,16 +20,12 @@ import GavelIcon from '@mui/icons-material/Gavel';
 import HubIcon from '@mui/icons-material/Hub';
 import PolicyIcon from '@mui/icons-material/Policy';
 
-// Import the reusable component for the AI model details
-import SafetyModelDetails from '@/components/SafetyModelDetails'; 
+// REMOVED: import SafetyModelDetails from '@/components/SafetyModelDetails'; 
+// It is no longer used in this file.
 
 // Define the structure for resource cards
 interface ResourceItem {
-  icon: typeof ApiIcon; // Changed to use a common icon type to simplify
-  title: string;
-  description: string;
-  linkText: string;
-  url: string;
+// ... (omitted ResourceItem and documentationData, they are unchanged)
 }
 
 const documentationData: ResourceItem[] = [
@@ -58,7 +54,6 @@ const documentationData: ResourceItem[] = [
 
 /**
  * ResourcesPage Component.
- * Comprehensive page covering AI model details, documentation, and compliance policies.
  */
 export default function ResourcesPage() {
   return (
@@ -70,10 +65,7 @@ export default function ResourcesPage() {
         </Typography>
       </Box>
 
-      {/* --- Section 1: AI Safety Model Deep Dive (REPLACED WITH COMPONENT) --- 
-        The core content has been moved to SafetyModelDetails.tsx
-        We only show a brief intro and link to the dedicated page.
-      */}
+      {/* --- Section 1: AI Safety Model Deep Dive (LINK ONLY) --- */}
       <Box sx={{ mt: 6, p: 4, bgcolor: 'primary.light', borderRadius: 2 }}>
         <Typography variant="h4" component="h2" fontWeight={700} color="primary.dark" sx={{ mb: 2 }}>
             The SAFE-NET AI Model
@@ -91,7 +83,7 @@ export default function ResourcesPage() {
 
       <Divider sx={{ my: 8 }} />
 
-      {/* --- Section 2: Documentation & Compliance Cards (Original Content) --- */}
+      {/* --- Section 2: Documentation & Compliance Cards --- */}
       <Box sx={{ mb: 6 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 4 }}>
             <PolicyIcon sx={{ mr: 2, fontSize: 36, color: 'text.primary' }} />
@@ -131,7 +123,7 @@ export default function ResourcesPage() {
         </Grid>
       </Box>
       
-      {/* --- Section 3: Data Integrity Commitment (Original Content) --- */}
+      {/* --- Section 3: Data Integrity Commitment --- */}
       <Box sx={{ borderTop: '2px solid #eee', pt: 4 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
             <GavelIcon sx={{ mr: 2, fontSize: 36 }} color="error" />
