@@ -3,10 +3,12 @@
 import React from 'react';
 import { Container, Box, Typography, Divider, Button } from '@mui/material';
 import LiveHelpIcon from '@mui/icons-material/LiveHelp';
+// Assuming '@/components/FAQ' is the correct path to your full component
 import FAQ from '@/components/FAQ'; 
 
 /**
  * Page component for the dedicated "FAQ" route.
+ * It uses the fully-built FAQ component, wrapped in a structured page layout.
  */
 export default function FAQPage() {
   return (
@@ -15,9 +17,8 @@ export default function FAQPage() {
       {/* --- Page Header --- */}
       <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, justifyContent: 'center', textAlign: 'center' }}>
         <LiveHelpIcon sx={{ mr: 2, fontSize: 48 }} color="secondary" />
-        {/* FIX 1: ' in We've becomes &apos; */}
         <Typography variant="h3" component="h1" fontWeight={700}>
-          Need Help? We&apos;ve Got Answers. 
+          Need Help? We&apos;ve Got Answers.
         </Typography>
       </Box>
 
@@ -33,7 +34,6 @@ export default function FAQPage() {
 
       {/* --- Additional Support Call-to-Action --- */}
       <Box sx={{ maxWidth: 800, mx: 'auto', mt: 10, textAlign: 'center', p: 3, border: '1px solid #ddd', borderRadius: 2 }}>
-        {/* FIX 2: ' in Can't becomes &apos; */}
         <Typography variant="h5" fontWeight={600} gutterBottom>
           Can&apos;t find what you&apos;re looking for?
         </Typography>
